@@ -1,0 +1,80 @@
+# docker-compose.yml — Business Simplifier Intelligence
+# Mac:  docker-compose up -d --build
+# VPS:  docker compose up -d --build
+
+services:
+  app:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: bsi-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-bsi_user}:${POSTGRES_PASSWORD:-bsi_pass}@postgres:5432/${POSTGRES_DB:-bsi_db}?schema=public
+      - OLLAMA_URL=http://ollama:11434
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen2.5:0.5b}
+      - NODE_ENV=${NODE_ENV:-production}
+      - NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL:-https://businesssimplifier.co.za}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - bsi-network
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: bsi-postgres
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-bsi_user}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-bsi_pass}
+      - POSTGRES_DB=${POSTGRES_DB:-bsi_db}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bsi_user} -d ${POSTGRES_DB:-bsi_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - bsi-network
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: bsi-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "pgrep", "ollama"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    networks:
+      - bsi-network
+
+volumes:
+  postgres_data:
+    driver: local
+  ollama_data:
+    driver: local
+
+networks:
+  bsi-network:
+    driver: bridge
