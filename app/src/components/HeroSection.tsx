@@ -83,7 +83,7 @@ export default function HeroSection() {
                 className="w-full aspect-video object-cover"
                 poster="/video-poster.jpg"
                 autoPlay
-                muted
+                controls
                 loop
                 playsInline
                 preload="auto"
