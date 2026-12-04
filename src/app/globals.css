@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .text-gradient-neon {
+    @apply bg-gradient-to-r from-teal-400 to-cyan-300 bg-clip-text text-transparent;
+  }
+
+  .container-max {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-20 lg:py-28;
+  }
+
+  .neon-border {
+    box-shadow: 0 0 15px rgba(45, 212, 191, 0.15),
+      0 0 45px rgba(45, 212, 191, 0.05);
+  }
+
+  .glass {
+    @apply bg-white/5 border border-white/10 backdrop-blur-md;
+  }
+
+  .glass-hover {
+    @apply hover:bg-white/10 hover:border-teal-500/30;
+  }
+
+  .btn-neon {
+    @apply bg-gradient-to-r from-teal-500 to-cyan-400 text-slate-950 font-bold;
+    box-shadow: 0 0 20px rgba(45, 212, 191, 0.3);
+  }
+
+  .btn-neon:hover {
+    box-shadow: 0 0 30px rgba(45, 212, 191, 0.5);
+  }
+}
+
+/* Animated grid background */
+.grid-bg {
+  background-image: linear-gradient(
+      rgba(45, 212, 191, 0.03) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.animate-grid-scroll {
+  animation: gridScroll 20s linear infinite;
+}
+
+@keyframes gridScroll {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 60px 60px, 60px 60px;
+  }
+}
+
+/* Dot matrix */
+.dot-matrix-bg {
+  background-image: radial-gradient(
+    rgba(45, 212, 191, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+/* Pulse glow animation */
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 15px rgba(45, 212, 191, 0.2),
+      0 0 45px rgba(45, 212, 191, 0.05);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(45, 212, 191, 0.4),
+      0 0 65px rgba(45, 212, 191, 0.15);
+  }
+}

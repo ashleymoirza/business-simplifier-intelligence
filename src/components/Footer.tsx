@@ -8,21 +8,20 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-2">
             <h3 className="font-mono text-2xl font-bold mb-4">
-              Business <span className="text-gradient-neon">Simplifier</span>
+              Business{" "}
+              <span className="text-gradient-neon">Simplifier</span>
             </h3>
             <p className="text-gray-400 max-w-md mb-6">
-              Stop paying monthly subscriptions. Own your AI infrastructure with
-              a single payment. Built for South African SMEs and solopreneurs
-              who want control over their technology.
+              Private AI Infrastructure Kits. Self-hosted, modular, and built on
+              open-source. Deploy your own AI agent to your own VPS — no cloud
+              fees, no data leaks, full ownership.
             </p>
-            <div className="flex gap-4">
-              <a
-                href="mailto:hello@businesssimplifier.co.za"
-                className="text-gray-500 hover:text-teal-400 transition-colors"
-              >
-                hello@businesssimplifier.co.za
-              </a>
-            </div>
+            <a
+              href="mailto:hello@businesssimplifier.co.za"
+              className="text-gray-500 hover:text-teal-400 transition-colors"
+            >
+              hello@businesssimplifier.co.za
+            </a>
           </div>
 
           {/* Quick Links */}
@@ -32,22 +31,18 @@ export default function Footer() {
             </h4>
             <ul className="space-y-3">
               <li>
-                <a href="#how-it-works" className="text-gray-400 hover:text-teal-400 transition-colors">
-                  How It Works
-                </a>
-              </li>
-              <li>
-                <a href="#packages" className="text-gray-400 hover:text-teal-400 transition-colors">
+                <a
+                  href="#packages"
+                  className="text-gray-400 hover:text-teal-400 transition-colors"
+                >
                   Packages
                 </a>
               </li>
               <li>
-                <a href="#faq" className="text-gray-400 hover:text-teal-400 transition-colors">
-                  FAQ
-                </a>
-              </li>
-              <li>
-                <a href="mailto:support@businesssimplifier.co.za" className="text-gray-400 hover:text-teal-400 transition-colors">
+                <a
+                  href="mailto:support@businesssimplifier.co.za"
+                  className="text-gray-400 hover:text-teal-400 transition-colors"
+                >
                   Support
                 </a>
               </li>
@@ -61,17 +56,26 @@ export default function Footer() {
             </h4>
             <ul className="space-y-3">
               <li>
-                <a href="/privacy" className="text-gray-400 hover:text-teal-400 transition-colors">
+                <a
+                  href="/privacy"
+                  className="text-gray-400 hover:text-teal-400 transition-colors"
+                >
                   Privacy Policy
                 </a>
               </li>
               <li>
-                <a href="/terms" className="text-gray-400 hover:text-teal-400 transition-colors">
+                <a
+                  href="/terms"
+                  className="text-gray-400 hover:text-teal-400 transition-colors"
+                >
                   Terms of Service
                 </a>
               </li>
               <li>
-                <a href="/refund" className="text-gray-400 hover:text-teal-400 transition-colors">
+                <a
+                  href="/refund"
+                  className="text-gray-400 hover:text-teal-400 transition-colors"
+                >
                   Refund Policy
                 </a>
               </li>
@@ -82,10 +86,12 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="border-t border-white/5 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-sm text-gray-500">
-            © {currentYear} Business Simplifier. All rights reserved.
+            &copy; {currentYear} Business Simplifier Intelligence. All rights
+            reserved.
           </p>
           <p className="text-sm text-gray-600 font-mono">
-            Built with Next.js, Prisma, Ollama & Docker — the same stack we sell.
+            Built with Next.js, Ollama, Docker &amp; PostgreSQL — the same stack
+            we sell.
           </p>
         </div>
       </div>

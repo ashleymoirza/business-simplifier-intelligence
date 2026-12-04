@@ -29,3 +29,11 @@ yarn-error.log*
 *.mov
 *.avi
 assets/*.mp4
+
+# Old app directory (now at root level)
+app/node_modules/
+app/.next/
+
+# Kaliva project (separate)
+kaliva-185-langebaan/app/node_modules/
+kaliva-185-langebaan/app/.next/
