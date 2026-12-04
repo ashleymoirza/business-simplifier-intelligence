@@ -1,0 +1,16 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends curl \
+  && rm -rf /var/lib/apt/lists/*
+
+COPY agent_engine.py /app/agent_engine.py
+
+ENV OLLAMA_URL=http://ollama:11434
+ENV OLLAMA_MODEL=qwen2.5-coder:7b-instruct-q4_K_M
+ENV DOCS_DIR=/app/docs/training
+ENV AGENTS_MD_PATH=/app/agents.md
+
+CMD ["python", "-u", "agent_engine.py"]

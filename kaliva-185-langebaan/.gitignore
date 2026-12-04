@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+.next/
+out/
+build/
+dist/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Prisma
+app/prisma/*.db
+app/prisma/*.db-journal
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Raw media sources (keep production assets in app/public/)
+assets/*.mp4
+assets/*.mov
+assets/*.avi
+
+# Backups
+backup_*.sql
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/

@@ -1,0 +1,103 @@
+# docker-compose.yml — Kaliva 185 Langebaan
+# Mac:  docker-compose up -d --build
+# VPS:  docker compose up -d --build
+
+services:
+  app:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: kaliva-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./app/.env
+    environment:
+      - RAG_TRAINING_DIR=/app/docs/training
+      - OLLAMA_URL=http://ollama:11434
+      - OLLAMA_MODEL=qwen2.5-coder:7b-instruct-q4_K_M
+      - NEXT_PUBLIC_SITE_URL=https://kaliva185.co.za
+      - NODE_ENV=production
+      - ADMIN_USER=${ADMIN_USER:-admin}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
+    volumes:
+      - ./docs/training:/app/docs/training
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - kaliva-net
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: kaliva-postgres
+    restart: unless-stopped
+    env_file:
+      - ./app/.env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-kaliva_user} -d ${POSTGRES_DB:-kaliva_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - kaliva-net
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: kaliva-ollama
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    command: >
+      sh -c "
+        ollama pull qwen2.5-coder:7b-instruct-q4_K_M &&
+        ollama serve
+      "
+    healthcheck:
+      test: ["CMD", "pgrep", "ollama"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    networks:
+      - kaliva-net
+
+  agent-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile.agent
+    container_name: kaliva-agent-engine
+    restart: unless-stopped
+    environment:
+      - OLLAMA_URL=http://ollama:11434
+      - OLLAMA_MODEL=qwen2.5-coder:7b-instruct-q4_K_M
+      - DOCS_DIR=/app/docs/training
+      - AGENTS_MD_PATH=/app/agents.md
+    volumes:
+      - ./docs/training:/app/docs/training
+      - ./agents.md:/app/agents.md
+    depends_on:
+      ollama:
+        condition: service_started
+    networks:
+      - kaliva-net
+
+volumes:
+  postgres_data:
+  ollama_data:
+
+networks:
+  kaliva-net:
+    driver: bridge
