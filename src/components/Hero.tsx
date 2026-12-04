@@ -17,7 +17,7 @@ export default function Hero() {
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
       </div>
 
-      <div className="container-max pt-32 lg:pt-36 pb-12 relative z-10 w-full">
+      <div className="container-max pt-24 pb-8 relative z-10 w-full">
         <div className="max-w-4xl mx-auto text-center">
           {/* Copy */}
           <motion.div
@@ -25,20 +25,20 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
-            <span className="inline-block px-4 py-1.5 rounded-full text-sm font-mono font-medium bg-teal-500/10 text-teal-400 border border-teal-500/30 mb-6">
+            <span className="inline-block px-4 py-1.5 rounded-full text-sm font-mono font-medium bg-teal-500/10 text-teal-400 border border-teal-500/30 mb-4">
               Privacy-First AI Infrastructure
             </span>
 
-            <h1 className="font-mono text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+            <h1 className="font-mono text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-3">
               Deploy Your Own Private AI Agent{" "}
               <span className="text-gradient-neon">in 24 Hours.</span>
             </h1>
 
-            <p className="text-xl sm:text-2xl text-gray-300 font-semibold mb-4">
+            <p className="text-lg sm:text-xl text-gray-300 font-semibold mb-2">
               No Cloud Fees. No Data Leaks. Full Ownership.
             </p>
 
-            <p className="text-lg text-gray-400 mb-8 max-w-2xl mx-auto">
+            <p className="text-base text-gray-400 mb-6 max-w-xl mx-auto">
               Self-hosted AI kits built on Next.js, Docker, Ollama &amp;
               PostgreSQL. Buy once, deploy to your own VPS, and never pay
               another SaaS subscription.
@@ -50,9 +50,9 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.3 }}
-            className="relative mb-10"
+            className="relative mb-6"
           >
-            <div className="relative rounded-2xl overflow-hidden neon-border animate-pulse-glow max-w-2xl mx-auto">
+            <div className="relative rounded-xl overflow-hidden neon-border animate-pulse-glow max-w-xl mx-auto">
               <video
                 className="w-full aspect-video object-cover"
                 autoPlay
@@ -66,7 +66,7 @@ export default function Hero() {
               </video>
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent pointer-events-none" />
             </div>
-            <p className="text-center text-sm text-gray-500 mt-3 font-mono">
+            <p className="text-center text-xs text-gray-500 mt-2 font-mono">
               Your private AI agent — deployed in under 24 hours
             </p>
           </motion.div>
@@ -77,27 +77,27 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.5 }}
           >
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a
                 href="#packages"
-                className="btn-neon inline-flex items-center justify-center font-mono font-semibold rounded-lg px-8 py-4 text-lg transition-all duration-300"
+                className="btn-neon inline-flex items-center justify-center font-mono font-semibold rounded-lg px-6 py-3 text-base transition-all duration-300"
               >
                 See Packages
               </a>
               <a
                 href="#packages"
-                className="inline-flex items-center justify-center font-mono font-semibold rounded-lg px-8 py-4 text-lg border border-teal-500/40 text-teal-400 hover:bg-teal-500/10 hover:border-teal-500/60 transition-all duration-300"
+                className="inline-flex items-center justify-center font-mono font-semibold rounded-lg px-6 py-3 text-base border border-teal-500/40 text-teal-400 hover:bg-teal-500/10 hover:border-teal-500/60 transition-all duration-300"
               >
                 Watch the Demo
               </a>
             </div>
 
-            <div className="mt-8 flex items-center justify-center gap-6 text-sm text-gray-500">
+            <div className="mt-5 flex items-center justify-center gap-5 text-xs text-gray-500">
               {["Self-Hosted", "Full Source Code", "No Monthly Fees"].map(
                 (item) => (
-                  <span key={item} className="flex items-center gap-2">
+                  <span key={item} className="flex items-center gap-1.5">
                     <svg
-                      className="w-5 h-5 text-teal-400"
+                      className="w-4 h-4 text-teal-400"
                       fill="currentColor"
                       viewBox="0 0 20 20"
                     >
