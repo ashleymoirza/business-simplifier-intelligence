@@ -1,0 +1,15 @@
+ollama:
+    image: ollama/ollama:latest
+    container_name: kaliva-ollama
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    command: /bin/sh -c "ollama pull qwen2.5-coder:1.5b && ollama serve"
+    healthcheck:
+      test: ["CMD", "pgrep", "ollama"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    networks:
+      - kaliva-net

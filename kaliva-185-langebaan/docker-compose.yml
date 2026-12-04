@@ -60,11 +60,10 @@ services:
     restart: unless-stopped
     volumes:
       - ollama_data:/root/.ollama
+    entrypoint: ["/bin/sh", "-c"]
     command: >
-      sh -c "
-        ollama pull qwen2.5-coder:7b-instruct-q4_K_M &&
-        ollama serve
-      "
+      ollama pull qwen2.5-coder:1.5b &&
+      ollama serve
     healthcheck:
       test: ["CMD", "pgrep", "ollama"]
       interval: 30s
@@ -80,9 +79,10 @@ services:
       dockerfile: Dockerfile.agent
     container_name: kaliva-agent-engine
     restart: unless-stopped
+    command: ["sleep", "infinity"]
     environment:
       - OLLAMA_URL=http://ollama:11434
-      - OLLAMA_MODEL=qwen2.5-coder:7b-instruct-q4_K_M
+      - OLLAMA_MODEL=qwen2.5-coder:1.5b
       - DOCS_DIR=/app/docs/training
       - AGENTS_MD_PATH=/app/agents.md
     volumes:
