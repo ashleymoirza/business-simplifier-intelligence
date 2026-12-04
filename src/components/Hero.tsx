@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-slate-950 text-white">
+    <section className="relative min-h-screen overflow-hidden bg-slate-950 text-white">
       {/* Animated grid background */}
       <div className="absolute inset-0 grid-bg animate-grid-scroll opacity-100" />
 
@@ -17,12 +17,12 @@ export default function Hero() {
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
       </div>
 
-      <div className="container-max section-padding relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="container-max pt-32 lg:pt-36 pb-12 relative z-10 w-full">
+        <div className="max-w-4xl mx-auto text-center">
           {/* Copy */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
             <span className="inline-block px-4 py-1.5 rounded-full text-sm font-mono font-medium bg-teal-500/10 text-teal-400 border border-teal-500/30 mb-6">
@@ -38,13 +38,46 @@ export default function Hero() {
               No Cloud Fees. No Data Leaks. Full Ownership.
             </p>
 
-            <p className="text-lg text-gray-400 mb-8 max-w-lg">
+            <p className="text-lg text-gray-400 mb-8 max-w-2xl mx-auto">
               Self-hosted AI kits built on Next.js, Docker, Ollama &amp;
               PostgreSQL. Buy once, deploy to your own VPS, and never pay
               another SaaS subscription.
             </p>
+          </motion.div>
 
-            <div className="flex flex-col sm:flex-row gap-4">
+          {/* Video with neon glow border */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.3 }}
+            className="relative mb-10"
+          >
+            <div className="relative rounded-2xl overflow-hidden neon-border animate-pulse-glow max-w-2xl mx-auto">
+              <video
+                className="w-full aspect-video object-cover"
+                autoPlay
+                controls
+                loop
+                playsInline
+                preload="auto"
+              >
+                <source src="/build-demo.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent pointer-events-none" />
+            </div>
+            <p className="text-center text-sm text-gray-500 mt-3 font-mono">
+              Your private AI agent — deployed in under 24 hours
+            </p>
+          </motion.div>
+
+          {/* CTAs */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.5 }}
+          >
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href="#packages"
                 className="btn-neon inline-flex items-center justify-center font-mono font-semibold rounded-lg px-8 py-4 text-lg transition-all duration-300"
@@ -59,7 +92,7 @@ export default function Hero() {
               </a>
             </div>
 
-            <div className="mt-8 flex items-center gap-6 text-sm text-gray-500">
+            <div className="mt-8 flex items-center justify-center gap-6 text-sm text-gray-500">
               {["Self-Hosted", "Full Source Code", "No Monthly Fees"].map(
                 (item) => (
                   <span key={item} className="flex items-center gap-2">
@@ -79,33 +112,6 @@ export default function Hero() {
                 )
               )}
             </div>
-          </motion.div>
-
-          {/* Video with neon glow border */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="relative"
-          >
-            <div className="relative rounded-2xl overflow-hidden neon-border animate-pulse-glow">
-              <video
-                className="w-full aspect-video object-cover"
-                poster="/video-poster.jpg"
-                autoPlay
-                controls
-                loop
-                playsInline
-                preload="auto"
-              >
-                <source src="/build-demo.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent pointer-events-none" />
-            </div>
-            <p className="text-center text-sm text-gray-500 mt-3 font-mono">
-              Your private AI agent — deployed in under 24 hours
-            </p>
           </motion.div>
         </div>
       </div>
