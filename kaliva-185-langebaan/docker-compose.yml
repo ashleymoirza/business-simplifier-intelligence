@@ -16,7 +16,7 @@ services:
     environment:
       - RAG_TRAINING_DIR=/app/docs/training
       - OLLAMA_URL=http://ollama:11434
-      - OLLAMA_MODEL=qwen2.5-coder:7b-instruct-q4_K_M
+      - OLLAMA_MODEL=qwen2.5-coder:1.5b
       - NEXT_PUBLIC_SITE_URL=https://kaliva185.co.za
       - NODE_ENV=production
       - ADMIN_USER=${ADMIN_USER:-admin}
@@ -60,10 +60,8 @@ services:
     restart: unless-stopped
     volumes:
       - ollama_data:/root/.ollama
-    entrypoint: ["/bin/sh", "-c"]
-    command: >
-      ollama pull qwen2.5-coder:1.5b &&
-      ollama serve
+    entrypoint: []
+    command: ["/bin/sh", "-c", "ollama serve & sleep 3 && ollama pull qwen2.5-coder:1.5b && wait"]
     healthcheck:
       test: ["CMD", "pgrep", "ollama"]
       interval: 30s
