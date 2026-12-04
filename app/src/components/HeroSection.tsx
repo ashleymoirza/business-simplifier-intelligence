@@ -82,8 +82,11 @@ export default function HeroSection() {
               <video
                 className="w-full aspect-video object-cover"
                 poster="/video-poster.jpg"
-                controls
-                preload="metadata"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
               >
                 <source src="/build-demo.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
@@ -91,7 +94,7 @@ export default function HeroSection() {
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent pointer-events-none" />
             </div>
             <p className="text-center text-sm text-gray-500 mt-3 font-mono">
-              Watch: Build your AI employee in under 30 minutes
+              Your AI employee — built in under 30 minutes
             </p>
           </motion.div>
         </div>
