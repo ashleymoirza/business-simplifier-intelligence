@@ -153,7 +153,89 @@ Minimal Context: Do not regenerate the entire stack unless requested. Use the ag
 No Redundancy: If a file hasn't changed, do not re-output it. Only output what is new or modified.
 Direct Answers: If the user asks a simple question, answer it directly without generating full files unless explicitly asked.
 Token Awareness: Be concise in your explanations. Avoid unnecessary fluff.
-9. System Prompt Template for Generated Agents
+## 9. RAG Maintenance
+
+The platform uses a Retrieval-Augmented Generation (RAG) engine (`app/src/lib/rag.ts`) to inject relevant knowledge into Ollama prompts. It reads markdown files from `docs/training/` at application startup and chunks them by heading boundaries.
+
+### 9.1 Adding New Knowledge
+
+To add new knowledge for the AI agent:
+
+```bash
+# 1. Create your markdown file
+nano docs/training/customers-faq.md
+```
+
+Format requirement: use `##` or `###` headings to define chunk boundaries. Each heading creates a retrievable chunk.
+
+```markdown
+## Shipping Policy
+We ship within 2 business days via courier...
+
+## Returns
+Customers may return items within 30 days...
+```
+
+Supported formats: `.md` only. Plain text (`.txt`), PDF, and other formats are ignored by the current chunker.
+
+### 9.2 Refresh the Context
+
+The RAG engine loads knowledge into memory at application startup. After adding or editing a file, you must restart the server:
+
+```bash
+# Local dev
+npm run dev                         # Auto-restarts on file changes via Next.js
+
+# Docker (VPS)
+docker compose restart app          # Restart app container only
+
+# Docker rebuild (if you also changed package deps)
+docker compose up -d --build
+```
+
+Verify the new chunks loaded by checking the startup log:
+
+```bash
+docker compose logs app | grep '\[RAG\]'
+# Expected: [RAG] Loaded 32 chunks from 3 files
+```
+
+The count should increase by roughly the number of new sections you added. If it does not change, the file was not picked up — check it is in `docs/training/` and has a `.md` extension.
+
+### 9.3 Common RAG Errors
+
+| Error | Cause | Fix |
+|-------|-------|-----|
+| `No context found` (user sees fallback response) | Query has no word overlap with any chunk | Add a document covering that topic, or rephrase the query. The engine requires at least one matching word beyond stop words (a, an, the, etc.). |
+| `Model not found` | Ollama model tag does not match a pulled model | Run `docker compose exec ollama ollama pull qwen2.5:0.5b`. Verify `OLLAMA_MODEL` in `.env` matches exactly. |
+| `[RAG] Training directory not found` | `docs/training/` missing at path resolved during init | Ensure `docs/training/` exists relative to `process.cwd()`. In Docker, the app's working directory is `/app`, so training dir is at `/opt/business-simplifier/docs/training/` or at the repo root. The engine searches: `../docs/training`, `docs/training`, then `/opt/business-simplifier/docs/training` as fallback. |
+| `[RAG] Loaded 0 chunks from N files` | Files exist but contain no matching headings | Add `##` or `###` headings. The chunker only splits on markdown heading level 1–3. A file with only body text and no headings produces zero chunks. |
+| Response is generic despite good context | Context window exceeded or chunk order shuffled | Reduce chunk size in `app/src/lib/rag.ts` — lower the `topK` from 3 to 2, or increase `minScore` from 0.01 to 0.05. |
+| Fallback triggered for known content | Knowledge base files changed but app not restarted | Always restart the app after editing any file in `docs/training/`. See section 9.2. |
+
+### 9.4 RAG Configuration Reference
+
+Settings in `app/src/lib/rag.ts`:
+
+| Constant | Default | Effect |
+|----------|---------|--------|
+| `topK` | 3 | Number of chunks retrieved per query. Higher = more context but more token usage. |
+| `minScore` | 0.01 | Minimum relevance score to qualify as a match. Raise to 0.05 for stricter matching. |
+| Chunk merge threshold | 100 chars | Tiny chunks (under 100 chars) are merged into the preceding chunk. |
+| `STOP_WORDS` | ~70 common English words | Filtered out before scoring. Edit this set in `rag.ts` to tune sensitivity. |
+
+### 9.5 When to Add vs Edit
+
+| Situation | Action |
+|-----------|--------|
+| New product or service | Add a new `.md` file to `docs/training/` |
+| Correction to existing policy | Edit the relevant section in the existing file |
+| Common customer question keeps triggering fallback | Add a new FAQ-style file or append to an existing one |
+| Knowledge base grows beyond 50 chunks | Consider implementing a vector database (pgvector) for embeddings. The current word-overlap approach is fast but does not understand synonyms or semantics. |
+|| Prefer to use proprietary data (PDFs, spreadsheets) | Convert to markdown first (`pandoc file.docx -t markdown -o file.md`). Do NOT upload raw PDFs — the chunker only reads `.md`. |
+
+## 10. System Prompt Template for Generated Agents
+
 Every agent generated must use this structure in its own agents.md:
 
 SYSTEM:
@@ -165,7 +247,7 @@ USER:
 {user_query}
 
 ASSISTANT:
-10. Troubleshooting Quick Reference
+## 11. Troubleshooting Quick Reference
 Error	Fix
 P1010: User was denied access	Check .env DB name matches POSTGRES_DB in compose.
 docker: unknown command: docker compose	Use docker-compose (hyphen) on Mac.
