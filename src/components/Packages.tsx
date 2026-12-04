@@ -70,7 +70,7 @@ export default function Packages() {
   return (
     <section
       id="packages"
-      className="section-padding bg-slate-900/50 relative overflow-hidden"
+      className="py-16 bg-slate-900/50 relative overflow-hidden"
     >
       {/* Background accent */}
       <div className="absolute inset-0">
@@ -78,7 +78,7 @@ export default function Packages() {
       </div>
 
       <div className="container-max relative z-10">
-        <div className="text-center mb-16">
+        <div className="text-center mb-10">
           <motion.span
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}

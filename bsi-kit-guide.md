@@ -1,61 +1,63 @@
-# BSI Kit — Deployment Package
+# Hermes Agent Kit — Deployment Guide
 
 ## Overview
 
-The BSI Kit is a complete, self-contained ZIP archive that provides everything you need to deploy your own private AI agent on your own VPS. No cloud dependencies, no recurring SaaS fees — full ownership from day one.
+The Hermes Agent Kit is a complete, self-contained ZIP archive that gives you everything needed to deploy your own self-improving AI agent on your own VPS. No cloud dependencies, no recurring SaaS fees — full ownership of your AI infrastructure.
+
+This kit is how Business Simplifier Intelligence (BSI) packages and delivers Hermes-powered AI agents. Each kit generates a project with the core files needed to build, deploy, and maintain a custom agent.
 
 ## What's Inside the ZIP
 
 ### `agents.md`
-The master configuration file for your AI agent. Defines:
-- Agent identity, role, and system prompt
-- RAG configuration (knowledge base, embedding model, vector store)
-- Model provider settings (Ollama, model name, temperature, context window)
+The master configuration file that defines who your AI agent is:
+- Agent identity, role description, and system prompt
+- Persona, voice, and tone guidelines
+- Knowledge base (RAG) configuration
+- Tool capabilities and guardrails
 - Escalation rules for out-of-scope queries
-- Guardrails and tone guidelines
+
+This is the "brain" of your agent. Edit this file to change how your agent behaves.
 
 ### `build.md`
-The complete build manual. Covers:
-- VPS provisioning (recommended specs, provider options)
-- Ubuntu 24.04 LTS initial setup
-- Docker and Docker Compose installation
+The infrastructure setup manual covering:
+- VPS provisioning (specs, provider recommendations)
+- Ubuntu 24.04 LTS setup
+- Docker & Docker Compose installation
 - PostgreSQL 16 configuration
-- Ollama AI model setup
-- SSL certificate provisioning via Let's Encrypt
+- Ollama AI model setup (local inference)
+- SSL via Let's Encrypt
 - Nginx reverse proxy configuration
-- Environment variable configuration
 
 ### `sop.md`
-Standard Operating Procedures for ongoing management:
+Standard Operating Procedures for running your agent:
 - Daily, weekly, and monthly maintenance tasks
-- Backup procedures (database, configuration, knowledge base)
+- Backup procedures (database, configs, knowledge base)
 - Monitoring and logging best practices
 - Troubleshooting common issues
 - Security update procedures
-- Performance optimization guidelines
 
 ### `docker-compose.yml`
-Production-ready Docker Compose configuration defining:
-- `app` service — Next.js application server (port 3000)
-- `postgres` service — PostgreSQL 16 database
-- `ollama` service — Self-hosted AI inference engine
-- `nginx` service — Reverse proxy with SSL termination
-- All services configured with appropriate resource limits, health checks, and network isolation
+Production-ready Docker Compose stack with:
+- `app` — Next.js server (port 3000)
+- `postgres` — PostgreSQL 16 database
+- `ollama` — Self-hosted AI inference (qwen2.5)
+- `nginx` — Reverse proxy with SSL
+- Health checks, resource limits, network isolation
 
 ### `Dockerfile`
-Multi-stage Docker build for the Next.js application:
-- Stage 1 (dependencies): Install npm packages
-- Stage 2 (builder): Generate Prisma client, build Next.js
-- Stage 3 (runner): Minimal production image (only standalone output + public assets)
+Multi-stage Docker build:
+- Stage 1: Install npm dependencies
+- Stage 2: Generate Prisma client, build Next.js
+- Stage 3: Minimal production image
 
 ### `deploy.sh`
-One-command deployment script that:
-1. Checks system requirements (OS, RAM, Docker)
-2. Clones or pulls the latest repository
-3. Creates required directories and environment files
-4. Starts all Docker services
-5. Verifies health of each service
-6. Prints deployment summary with URLs and credentials
+The one-command deployment script — the "secret sauce" that automates:
+1. Checks prerequisites (curl, git, Docker) — installs if missing
+2. Clones the agent repository into `/opt/bsi`
+3. Prompts for database password and domain name
+4. Optionally installs ISPConfig (`--ispconfig` flag for DFY)
+5. Deploys with Docker Compose or native PM2
+6. Verifies everything is running and prints the live URL
 
 ## System Requirements
 
@@ -69,9 +71,16 @@ One-command deployment script that:
 
 ## Deployment Time
 
-- **DIY:** 30–60 minutes (following build.md)
-- **With Quick Start Video:** Under 30 minutes
+- **DIY Kit:** 30–60 minutes (run `bash deploy.sh`)
+- **DFY Kit:** We configure your agent — 1-2 business days
+- **DFY+:** Full white-glove deployment in under 24 hours
+
+## How Hermes Uses This Kit
+
+Hermes (the self-improving AI) reads these files as its training data. The `agents.md` file defines its personality and knowledge. The `build.md` and `deploy.sh` teach it how to set up its own infrastructure. This is what makes Hermes "self-improving" — it can read, understand, and execute its own deployment and maintenance procedures.
 
 ## Support
 
-This package includes the source code and documentation only. No direct support is provided — the `build.md` and `sop.md` are designed to be self-sufficient.
+- **DIY Kit:** Source code and documentation only. No direct support.
+- **DFY Kit:** 1 week email support included.
+- **DFY+:** Full VPS deployment, Nginx & SSL, 1-hour onboarding call, 30-day warranty.

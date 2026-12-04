@@ -3,7 +3,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-slate-950 text-white border-t border-white/5">
-      <div className="container-max section-padding pb-8">
+      <div className="container-max pt-16 pb-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
           <div className="md:col-span-2">
