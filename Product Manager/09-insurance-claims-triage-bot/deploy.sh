@@ -19,24 +19,10 @@ sudo apt-get install -y postgresql-16-pgvector
 echo "[3/7] Enable pgvector..."
 sudo -u postgres psql -d "$DB_NAME" -c "CREATE EXTENSION IF NOT EXISTS vector;"
 
-echo "[4/7] Create RAG schema (documents + chunks)..."
-sudo -u postgres psql -d "$DB_NAME" <<'SQL'
-CREATE TABLE IF NOT EXISTS documents (
-  id SERIAL PRIMARY KEY,
-  title TEXT NOT NULL,
-  source TEXT,
-  updated_at TIMESTAMPTZ DEFAULT now()
-);
-CREATE TABLE IF NOT EXISTS chunks (
-  id SERIAL PRIMARY KEY,
-  document_id INT REFERENCES documents(id) ON DELETE CASCADE,
-  content TEXT NOT NULL,
-  chunk_index INT,
-  metadata JSONB,
-  embedding vector(1536)
-);
-CREATE INDEX IF NOT EXISTS chunks_embedding_idx ON chunks USING hnsw (embedding vector_cosine_ops);
-SQL
+echo "[4/7] Clone the agent app..."
+if [ ! -d "$APP_DIR/app" ]; then
+  git clone https://github.com/ashleymoirza/BSI-Agent-App.git "$APP_DIR/app"
+fi
 
 echo "[5/7] Create niche schema (claims)..."
 sudo -u postgres psql -d "$DB_NAME" <<'SQL'
