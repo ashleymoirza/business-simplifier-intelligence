@@ -52,9 +52,9 @@ export default function Hero() {
             </p>
 
             <p className="text-sm text-gray-400 mb-4 max-w-lg mx-auto">
-              Self-hosted AI kits built on Next.js, Docker, Ollama &amp;
-              PostgreSQL. Buy once, deploy to your own VPS, and never pay
-              another SaaS subscription.
+              A private AI agent running on your own server — no cloud fees, no
+              data leaks, full ownership. Buy once, deploy in a day, and it&apos;s
+              yours forever.
             </p>
           </motion.div>
 

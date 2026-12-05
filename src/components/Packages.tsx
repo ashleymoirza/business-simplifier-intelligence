@@ -6,13 +6,15 @@ const packages = [
   {
     name: "DIY Kit",
     price: "$97",
+    value: "One payment. No monthly fees, ever.",
     description:
-      "Buy the code, follow the instructions, deploy it yourself.",
+      "Everything you need to build and launch your own AI agent — step by step, on your own server.",
     features: [
-      "BSI-Kit ZIP (agents.md, build.md, sop.md, deploy.sh)",
-      '"Quick Start" Video (VPS setup + SSH + deploy.sh)',
+      "Complete AI agent, ready to run on your server",
+      "Plain-English setup guide — no jargon",
+      "Quick-start video walkthrough",
     ],
-    support: "No support included.",
+    support: "Self-serve — no support included.",
     cta: "Buy Now",
     href: "https://3435927108511.gumroad.com/l/rqpyif",
     popular: false,
@@ -20,15 +22,16 @@ const packages = [
   {
     name: "DFY Kit",
     price: "$497 – $997",
+    value: "One payment. Cheaper than hiring a developer.",
     description:
-      "You provide your data. We configure the AI agent for your niche.",
+      "We teach the AI about your business, so it sounds like you from day one.",
     features: [
       "Everything in the DIY Kit",
-      "Custom agents.md (niche-specific persona)",
-      "data_ingestion_guide.md (how to format your PDFs)",
-      "1 Week Email Support",
+      "A custom AI persona built for your business",
+      "A simple guide to feeding the AI your own documents",
+      "1 week of personal email support",
     ],
-    support: "1 week email support.",
+    support: "1 week email support included.",
     cta: "Buy Now",
     href: "https://3435927108511.gumroad.com/l/qtujaj",
     popular: true,
@@ -36,15 +39,16 @@ const packages = [
   {
     name: "Done-For-You",
     price: "$2,500+",
+    value: "One payment. A fraction of an in-house team.",
     description:
-      "We handle everything — from setup to deployment to onboarding.",
+      "Hand us the keys — we build it, launch it, and hand you a working AI agent.",
     features: [
       "Everything in the DFY Kit",
-      "Full VPS Deployment (SSH / Root access)",
-      "Nginx & SSL Configuration",
-      "1-Hour Onboarding Call",
+      "We set it all up on your own server",
+      "Security & SSL certificates installed",
+      "1-hour personal onboarding call",
     ],
-    support: "Onboarding call + full setup.",
+    support: "Everything handled + onboarding call.",
     cta: "Book a Consultation",
     href: "https://cal.com/ashley-moir-wjtrto/business-inteligence-onboarding",
     popular: false,
@@ -132,12 +136,15 @@ export default function Packages() {
                 <h3 className="font-mono text-2xl font-bold text-white mb-2">
                   {pkg.name}
                 </h3>
-                <div className="mb-3">
+                <div className="mb-2">
                   <span className="text-3xl font-bold text-gradient-neon">
                     {pkg.price}
                   </span>
                   <span className="text-sm text-gray-500"> one-time</span>
                 </div>
+                <p className="text-xs font-mono text-teal-400/80 mb-3">
+                  {pkg.value}
+                </p>
                 <p className="text-sm text-gray-400">{pkg.description}</p>
               </div>
 
