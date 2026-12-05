@@ -25,7 +25,7 @@ Theme rotation: **Month 1 = The Problem, Month 2 = The Solution, Month 3 = The P
 | M2W1 | "Hermes builds a HIPAA-compliant clinic bot LIVE — Part 2" | YouTube | YouTube + Shorts |
 | M2W2 | "How a clinic stopped leaking patient data into the cloud" | Case study | Site + email |
 | M2W3 | "RAG in plain English: how your AI answers from YOUR documents" | Blog | Site + Reddit |
-| M2W4 | "Deploy your own AI agent on a $10 VPS (no Docker)" | Live demo | YouTube + AMA |
+| M2W4 | "How I use BSI to build an agent for YOUR business (live walkthrough)" | Live demo | YouTube + AMA |
 | M3W1 | "DIY vs DFY vs Done-For-You — which should you buy?" | Comparison | Site + email |
 | M3W2 | Real buyer testimonials + before/after demo clips | Social proof | All channels |
 | M3W3 | Launch offer: bundle 2 personas, get the data guide free | Promo | Email + Gumroad |
@@ -37,28 +37,29 @@ Every post closes with the same three beats: **one-time payment → your data st
 
 ## 2. YouTube Video Ideas + Scripts
 
-**The format:** every video is a first-person case study — "How I used BSI to
-simplify [niche]." You are the host; BSI is the tool. One niche, one story,
-one live result. This positions you as the authority and BSI as the product.
+**The format:** every video is you (the founder) using BSI to build an agent —
+a live screen-recording of you prompting Hermes and watching it generate the
+persona kit (`agents.md`, `build.md`, `sop.md`). This IS the product: a
+done-for-you agent blueprint, made in minutes. No server, no code, no deploy in
+the video.
 
 **Video ideas (one per niche):**
-1. "How I used BSI to simplify real estate — a private AI for listings & CMAs"
-2. "How I used BSI to simplify HR — an AI that knows your handbook"
-3. "How I used BSI to simplify legal research — privileged, private AI"
-4. "How I used BSI to simplify patient intake for a clinic"
-5. "How I used BSI to simplify accounting — tax FAQs, answered instantly"
-6. "How I used BSI to simplify insurance claims triage"
+1. "How I use BSI to build a real estate AI agent — live"
+2. "How I use BSI to build an HR AI agent in 10 minutes"
+3. "How I use BSI to build a legal AI agent (private & privileged)"
+4. "How I use BSI to build a clinic patient-triage agent"
+5. "How I use BSI to build an accounting & tax FAQ agent"
+6. "How I use BSI to build 10 AI agents in one sitting"
 
-**Script outline (Video 1 — "How I used BSI to simplify real estate"):**
+**Script outline (Video 1 — "How I use BSI to build a real estate AI agent"):**
 
-- 0:00 Hook: "I built an AI that answers every listing question for a real estate agency — in one afternoon."
-- 0:20 Problem: "Agents drown in the same 20 questions: 'is this still available?', 'what are the comps?' — and every answer pasted into ChatGPT leaks client data."
-- 1:00 The fix: "So I used Business Simplifier Intelligence to build a private AI that runs on the agency's own server, trained on their own listings and CMAs."
-- 2:30 The build: screen-record BSI generating the kit (`agents.md`, `build.md`, `sop.md`, `deploy.sh`) for the real estate persona. Narrate what each file does in one line.
-- 7:00 Deploy: run `deploy.sh` on a $10 VPS — show pgvector + PM2 coming up.
-- 10:00 The result: ask it real listing questions, show it answering from the uploaded listings, citing sources.
-- 13:00 The pitch: "That's the DFY kit — $497, one time, no monthly fees. Or DIY for $97 and build it yourself."
-- 14:30 CTA: link in description → Gumroad.
+- 0:00 Hook: "Watch me build a complete real estate AI agent — right now, in about 10 minutes."
+- 0:20 What: "I use Business Simplifier Intelligence. It turns a niche into a ready-made AI agent kit — the personality, the build guide, and the user manual."
+- 1:00 The prompt: screen-record typing the request into Hermes ("Build a private AI agent for a real estate agency…").
+- 2:00 The generation: Hermes writes `agents.md` (the personality + safety rules), `build.md` (how to set it up), `sop.md` (how the client uses it). Narrate each file in one line as it appears.
+- 8:00 The result: show the finished kit folder — 3 clean files, ready to hand to a client.
+- 10:00 The pitch: "That's the DIY kit — $97, one time. Want it customized for YOUR agency? DFY at $497, and I write the persona to your exact business."
+- 11:00 CTA: link in description → Gumroad.
 
 ---
 

@@ -33,8 +33,10 @@ Hermes is the primary interface for generating BSI kits. He must:
 - `agents.md`: Defines the AI's Persona, RAG context, and DeepSeek system prompt.
 - `build.md`: Technical setup guide (VPS, ISPConfig, Native Deploy).
 - `sop.md`: User guide for interacting with the agent.
+- `how-to-use.md`: Beginner tutorial (install → add documents → chat → refresh).
+- `deploy.sh`: One-click setup script — clones the agent app and provisions the server.
+- `app/` (cloned at deploy time): the shared agent application, fetched by `deploy.sh` from the `BSI-Agent-App` repo (Next.js 14 + DeepSeek + pgvector RAG).
 - `knowledge_base.md`: The RAG data (Markdown format).
-- `deploy.sh`: One-click setup script for the VPS.
 
 ## 5. Efficiency Rules
 - **Minimize Tokens:** Keep `agents.md` under 300 lines. Use progressive disclosure.
@@ -43,18 +45,17 @@ Hermes is the primary interface for generating BSI kits. He must:
 - **RAG Best Practices:** Chunk 500–800 tokens (10–20% overlap); tag every chunk with `source`/`date`/`section`/`author`; hybrid search; cite the source file on every answer; store training data as Markdown (`.md`).
 
 ## 6. Package Definitions
-### DIY Kit ($97-$197)
-- User buys code + instructions.
-- Deliverables: `BSI-Kit` ZIP, Video Tutorial.
-- No support.
+### DIY Kit ($97)
+- User buys the agent blueprint (`agents.md` + `build.md` + `sop.md`) + video.
+- No app, no support.
 
-### DFY Kit ($497-$997)
-- User provides data; you configure the agent.
-- Deliverables: Custom `agents.md`, `data_ingestion_guide.md`, 1 Week Email Support.
+### DFY Kit ($497)
+- User provides their business details; Hermes generates a custom persona.
+- Deliverables: Custom `agents.md` + `build.md` + `sop.md`, data-ingestion guide, 1 Week Email Support.
 
 ### Done-For-You ($2,500+)
-- You do everything.
-- Deliverables: Full VPS Deployment, Nginx/SSL Config, 1-Hour Onboarding Call, 30-Day Warranty.
+- You do everything, including building and deploying the actual agent.
+- Deliverables: the blueprint + full app build & VPS deployment, Nginx/SSL, 1-Hour Onboarding, 30-Day Warranty.
 
 ## 7. The Knowledge Base Addon (RAG)
 The RAG knowledge base is the upsell addon across all tiers.
@@ -70,3 +71,8 @@ The RAG knowledge base is the upsell addon across all tiers.
 - DIY ($97–$197): code + instructions; knowledge base placeholder only.
 - DFY ($497–$997): + custom persona + data ingestion guide (client fills the KB).
 - Done-For-You ($2,500+): + full KB ingestion + deployment + onboarding.
+
+## 8. Repositories
+- `business-simplifier-intelligence` — the hub: marketing site + docs + persona catalog + agent-app source.
+- `BSI-Persona-Kits` (private) — the 10 packaged persona blueprints for DIY/DFY buyers.
+- `BSI-Agent-App` (public) — the runnable agent application. DFY+ internal only: used when we build and deploy an agent for a client; DIY/DFY buyers never touch it.
