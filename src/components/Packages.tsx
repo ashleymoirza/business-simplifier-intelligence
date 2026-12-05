@@ -11,6 +11,8 @@ const packages = [
       "Everything you need to build and launch your own AI agent — step by step, on your own server.",
     features: [
       "Complete AI agent, ready to run on your server",
+      "10 ready-made persona templates (pick your niche)",
+      "Private GitHub access",
       "Plain-English setup guide — no jargon",
       "Quick-start video walkthrough",
     ],
@@ -21,7 +23,7 @@ const packages = [
   },
   {
     name: "DFY Kit",
-    price: "$497 – $997",
+    price: "$497",
     value: "One payment. Cheaper than hiring a developer.",
     description:
       "We teach the AI about your business, so it sounds like you from day one.",
@@ -47,6 +49,7 @@ const packages = [
       "We set it all up on your own server",
       "Security & SSL certificates installed",
       "1-hour personal onboarding call",
+      "30-day warranty",
     ],
     support: "Everything handled + onboarding call.",
     cta: "Book a Consultation",

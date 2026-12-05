@@ -1,0 +1,62 @@
+# Gumroad Delivery Runbook
+# How to package & fulfil each BSI tier | December 2026
+
+## What buyers receive, per tier
+
+| Tier | Price | Delivery method | What's inside |
+|------|-------|-----------------|---------------|
+| DIY | $97 | Gumroad ZIP + private GitHub repo access | 10 persona kits + video. No support. |
+| DFY | $497 | Gumroad ZIP (customized after intake) + email | DIY + custom persona + data-ingestion guide + 1 week support. |
+| DFY+ | $2,500+ | Manual (Cal.com booking → deployment) | DFY + full VPS deployment + SSL + onboarding + 30-day warranty. |
+
+---
+
+## Tier 1 — DIY ($97)
+
+1. **Zip the kit.** One persona folder (or the full 10-persona pack) →
+   `diy-agent-kit.zip`. Gumroad hosts the file; buyer downloads on payment.
+2. **Grant GitHub access.** Add the buyer's GitHub username as a collaborator
+   to the private `BSI-Persona-Kits` repo (GitHub → repo → Settings →
+   Collaborators → Add). They clone:
+   ```bash
+   git clone https://github.com/ashleymoirza/BSI-Persona-Kits.git
+   ```
+3. **Done.** No customization, no support. (Optional: a short welcome email
+   with the clone link and a pointer to the video.)
+
+## Tier 2 — DFY ($497)
+
+1. **Set a fixed price** (recommend $497; avoid ranges — they add friction).
+2. **Upload the base ZIP** as the Gumroad product file (instant download).
+3. **Collect intake** after purchase — a 4-question email or a post-purchase
+   form: business name, niche, tone, and their documents.
+4. **Customize `agents.md`** — fill the `{Company Name}` placeholders, write
+   the persona from their answers.
+5. **Deliver the customized kit** — email a new ZIP (or add it to the product
+   page as a second file).
+6. **Honour the 1-week email support** — reply to their questions for 7 days.
+
+## Tier 3 — DFY+ ($2,500+)
+
+1. **Book via Cal.com** (the DFY+ button already points there).
+2. **Do the work on their VPS:** deploy the kit (`deploy.sh`), load their
+   documents into the knowledge base, enable SSL.
+3. **Run the 1-hour onboarding call.**
+4. **Provide 30-day warranty** — fix anything that breaks in the first month.
+
+---
+
+## The DIY private GitHub repo
+
+- Repo: `ashleymoirza/BSI-Persona-Kits` (private).
+- Contents: the 10 persona folders, each with `agents.md`, `build.md`,
+  `sop.md`, `deploy.sh`, plus a buyer-facing `README.md`.
+- Never put this in the public BSI hub repo, and never give a buyer access to
+  the hub repo — it contains your Master Bible and BD research.
+
+## Rules
+
+- Never ship a buyer the full BSI repo — only their persona folder or the
+  persona-kits repo.
+- Never commit real API keys — kits ship `.env.example` placeholders only.
+- Every buyer-facing link: DIY/DFY → Gumroad, DFY+ → Cal.com.
