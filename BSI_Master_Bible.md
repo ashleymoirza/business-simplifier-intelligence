@@ -21,3 +21,28 @@
 
 ## 4. Package Definitions
 (See `agents.md` in the website repo for detailed deliverables.)
+
+Part 3: The Ideal File Structure for the BSI Agent
+This is what Hermes generates for every client. It’s clean, modular, and ready for native deployment.
+
+text
+
+Copy
+[agent-name]/
+├── agents.md              # The Brain: Persona, Guardrails, RAG Config
+├── build.md               # The Builder: VPS & ISPConfig Setup Guide
+├── sop.md                 # The User: How to use the chat interface
+├── knowledge_base.md      # The Data: RAG training data
+├── docker-compose.yml     # (Optional: Only if user prefers Docker)
+├── app/
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── page.tsx   # Landing Page
+│   │   │   └── api/chat/route.ts # DeepSeek API Integration
+│   │   └── lib/
+│   │       └── deepseek.ts # API Client
+│   ├── .env.example
+│   └── package.json
+└── docs/
+    └── training/
+        └── data.md        # Additional training context

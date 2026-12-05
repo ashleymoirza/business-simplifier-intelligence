@@ -4,33 +4,33 @@ import { motion } from "framer-motion";
 
 const packages = [
   {
-    name: "The DIY Kit",
-    price: "$97 – $197",
+    name: "DIY Kit",
+    price: "$97",
     description:
       "Buy the code, follow the instructions, deploy it yourself.",
     features: [
-      "BSI-Kit ZIP (agents.md, build.md, sop.md, docker-compose.yml, Dockerfile, deploy.sh)",
+      "BSI-Kit ZIP (agents.md, build.md, sop.md, deploy.sh)",
       '"Quick Start" Video (VPS setup + SSH + deploy.sh)',
     ],
     support: "No support included.",
     cta: "Buy Now",
-    href: "#",
+    href: "https://3435927108511.gumroad.com/l/rqpyif",
     popular: false,
   },
   {
-    name: "The DFY Kit",
+    name: "DFY Kit",
     price: "$497 – $997",
     description:
       "You provide your data. We configure the AI agent for your niche.",
     features: [
-      "Everything in DIY Kit",
+      "Everything in the DIY Kit",
       "Custom agents.md (niche-specific persona)",
       "data_ingestion_guide.md (how to format your PDFs)",
       "1 Week Email Support",
     ],
     support: "1 week email support.",
     cta: "Buy Now",
-    href: "#",
+    href: "https://3435927108511.gumroad.com/l/qtujaj",
     popular: true,
   },
   {
@@ -39,15 +39,14 @@ const packages = [
     description:
       "We handle everything — from setup to deployment to onboarding.",
     features: [
-      "Everything in DFY Kit",
+      "Everything in the DFY Kit",
       "Full VPS Deployment (SSH / Root access)",
       "Nginx & SSL Configuration",
       "1-Hour Onboarding Call",
-      "30-Day Warranty",
     ],
-    support: "30-day warranty + onboarding call.",
+    support: "Onboarding call + full setup.",
     cta: "Book a Consultation",
-    href: "#",
+    href: "https://cal.com/ashley-moir-wjtrto/business-inteligence-onboarding",
     popular: false,
   },
 ];
@@ -157,6 +156,8 @@ export default function Packages() {
 
               <a
                 href={pkg.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`block w-full text-center font-mono font-semibold rounded-lg px-6 py-4 text-base transition-all duration-300 ${
                   pkg.popular
                     ? "btn-neon"

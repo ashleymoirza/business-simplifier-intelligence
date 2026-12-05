@@ -18,5 +18,5 @@
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules", "kaliva-185-langebaan"]
+  "exclude": ["node_modules", "archive"]
 }

@@ -34,6 +34,6 @@ assets/*.mp4
 app/node_modules/
 app/.next/
 
-# Kaliva project (separate)
-kaliva-185-langebaan/app/node_modules/
-kaliva-185-langebaan/app/.next/
+# Kaliva project (archived case study)
+archive/kaliva-185-langebaan/app/node_modules/
+archive/kaliva-185-langebaan/app/.next/
