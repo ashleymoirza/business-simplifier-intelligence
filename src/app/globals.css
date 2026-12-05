@@ -93,3 +93,38 @@
       0 0 65px rgba(45, 212, 191, 0.15);
   }
 }
+
+/* Aurora — slow drifting radial glows */
+@keyframes aurora {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(40px, -30px) scale(1.12);
+  }
+  66% {
+    transform: translate(-30px, 25px) scale(0.94);
+  }
+}
+.animate-aurora {
+  animation: aurora 14s ease-in-out infinite;
+}
+.animate-aurora-slow {
+  animation: aurora 20s ease-in-out infinite reverse;
+}
+
+/* Animated gradient text */
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+.text-gradient-animated {
+  background-size: 200% 200%;
+  animation: gradientShift 5s ease infinite;
+}
