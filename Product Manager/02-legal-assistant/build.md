@@ -1,34 +1,19 @@
 # build.md — Attorney-Client Privileged Legal Assistant
-## Native Stack: Next.js 14, Node.js 20, PostgreSQL 16 + pgvector, Nginx (ISPConfig), PM2 — No Docker.
+## Stack (native): Next.js 14, Node.js 20, PostgreSQL 16 + pgvector, Nginx (ISPConfig), PM2 — no Docker.
 
-## 1. Set up the server (one time)
-Follow `../docs/vps_setup_guide.md`: FQDN, ISPConfig install, create the `bsi_db`
-database and user. `deploy.sh` also installs pgvector.
+## How this agent gets built and deployed
+This file is a reference guide. The actual build and deployment is done in the
+**DFY+** tier (we handle it for you). DIY and DFY buyers receive this blueprint
+so they (or a developer) can see exactly what's involved.
 
-## 2. Deploy the app
-```bash
-git clone <repo-url> /opt/legal-assistant
-cd /opt/legal-assistant
-./deploy.sh legal-assistant
-```
-`deploy.sh` installs Node 20, pgvector, creates the RAG tables + a `cases` table
-(for matter indexing), migrates, builds, and starts PM2.
-
-## 3. Configure the environment
-```bash
-cd /opt/legal-assistant/app
-cp .env.example .env
-# DATABASE_URL, DEEPSEEK_API_KEY, EMBEDDINGS_MODEL
-```
-
-## 4. Load the knowledge base
-Convert the firm's precedents and templates to `.md`, put them in
-`docs/training/`, then `pm2 restart legal-assistant`. See `sop.md`.
-
-## 5. Nginx + SSL
-Enable Let's Encrypt and paste the proxy block from `vps_setup_guide.md`.
+1. **Server** — Ubuntu 22.04/24.04 VPS with ISPConfig (web, database, SSL).
+2. **Database** — PostgreSQL 16 + pgvector, for searching the knowledge base.
+3. **App** — a Next.js 14 chat interface calling the DeepSeek Flash v4 API.
+4. **Knowledge base** — the firm's precedents and templates stored as Markdown, searched with pgvector.
+5. **Niche data** — a `cases` table to hold matter and precedent indexing.
+6. **Runtime** — the app runs under PM2 and is served over HTTPS via Nginx.
 
 ## Deliverables by tier
-- **DIY ($97–$197):** the 4 files + video. No support.
-- **DFY ($497–$997):** + custom firm persona + precedent-ingestion guide + 1 week email support.
-- **DFY+ ($2,500+):** + full deployment, privileged-access hardening, precedent ingestion, SSL, 1-hour onboarding call.
+- **DIY ($97):** this blueprint (`agents.md` + `build.md` + `sop.md`) + video. No support.
+- **DFY ($497):** + a custom persona written for your firm + data-ingestion guide + 1 week email support.
+- **DFY+ ($2,500+):** + we build and deploy the working agent on your server, load your documents, set up SSL, and run a 1-hour onboarding call.
